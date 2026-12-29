@@ -2,13 +2,13 @@
 
 **Folded summit** · Shape folded oscillators with an OTA filter and diode saturation.
 
-![Atlas 116 Folded summit CLAP editor with Shape, Density, Detune and Fold controls](docs/screenshot.png)
+![Atlas 116 Folded summit Flight Deck CLAP editor with Shape, Density, Detune and Fold controls](docs/screenshot.png)
 
 [More in Bass and leads](https://github.com/offlineartisan/gedk-atlas#bass-and-leads) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [DanimanX/ReplicantPeak](https://github.com/DanimanX/ReplicantPeak) (MIT) as a real-time stereo CLAP plugin (Instrument / Synth) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [DanimanX/ReplicantPeak](https://github.com/DanimanX/ReplicantPeak) (MIT) as a real-time stereo CLAP plugin (Instrument / Synth) with an embedded software-rendered Flight Deck UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — Novation Peak-inspired wavetable synth embedding an ARM Cortex-M4 Unicorn emulator to run real firmware `.syx`
 
@@ -19,16 +19,20 @@ Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlin
 - **Linux (`x86_64`)**: `atlas-116-replicantpeak-linux-x86_64.clap.tar.gz` — extract `atlas-116-replicantpeak.clap` to `~/.clap/`
 - **macOS (`arm64`)**: `atlas-116-replicantpeak-macos-arm64.clap.tar.gz` — extract `atlas-116-replicantpeak.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
 
+## Editor
+
+The **Flight Deck** panel uses GEDK’s native controls. Drag vertically to adjust a macro, hold Shift for finer changes, scroll to step, or right-click to restore its default.
+
 ## Build from Source
 
-Requires Rust (edition 2024) and [GEDK](https://github.com/offlineartisan/gedk):
+Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
 
 ```bash
-ATLAS_DEVICE_ID=116 cargo build --release --no-default-features --features clap
+git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-On Linux, copy `target/release/libatlas_116_replicantpeak.so` to `atlas-116-replicantpeak.clap`.
-On macOS, package `target/release/libatlas_116_replicantpeak.dylib` into `atlas-116-replicantpeak.clap/Contents/MacOS/atlas-116-replicantpeak`.
+The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
 
 ## Built With
 
