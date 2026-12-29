@@ -1,10 +1,16 @@
 # atlas-116-replicantpeak
 
-Novation Peak-inspired wavetable synth embedding an ARM Cortex-M4 Unicorn emulator to run real firmware `.syx`
+**Folded summit** · Shape folded oscillators with an OTA filter and diode saturation.
+
+![Atlas 116 Folded summit CLAP editor with Shape, Density, Detune and Fold controls](docs/screenshot.png)
+
+[More in Bass and leads](https://github.com/offlineartisan/gedk-atlas#bass-and-leads) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [DanimanX/ReplicantPeak](https://github.com/DanimanX/ReplicantPeak) (MIT) as a real-time stereo CLAP plugin (Instrument / Synth) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Novation Peak-inspired wavetable synth embedding an ARM Cortex-M4 Unicorn emulator to run real firmware `.syx`
 
 ## Download (Linux & macOS CLAP)
 
